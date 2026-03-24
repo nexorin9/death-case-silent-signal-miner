@@ -1,0 +1,49 @@
+# Environment
+.env
+.venv/
+.venv/
+venv/
+
+# Dependencies
+node_modules/
+
+# Data
+data/sample_cases/*.txt
+data/sample_cases/*.json
+!data/sample_cases/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Score (round metadata)
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+tmp/
+temp/

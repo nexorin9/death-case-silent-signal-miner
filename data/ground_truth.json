@@ -1,0 +1,668 @@
+{
+  "description": "死亡病例沉默信号挖掘器 - 模拟数据ground truth标注",
+  "version": "1.0",
+  "cases": [
+    {
+      "case_id": "sample_case_01",
+      "case_type": "诊断相关",
+      "explicit_signals": [
+        {
+          "signal_type": "COMPLICATION",
+          "content": "ST段广泛抬高",
+          "context": "心电图显示ST段广泛抬高"
+        },
+        {
+          "signal_type": "DECISION",
+          "content": "心内科会诊建议急诊PCI",
+          "context": "心内科会诊后建议急诊PCI"
+        },
+        {
+          "signal_type": "TIME_POINT",
+          "content": "手术时机延误了近2小时",
+          "context": "手术时机已经延误了近2小时"
+        },
+        {
+          "signal_type": "TIME_POINT",
+          "content": "家属签署知情同意书时又延误了1小时",
+          "context": "在家属签署知情同意书时又延误了1小时"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "急性心肌梗死合并急性心力衰竭抢救无效死亡",
+          "context": "患者因急性心肌梗死合并急性心力衰竭抢救无效死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有立即启动胸痛流程",
+          "implication": "流程规范未执行，可能延误急性心梗治疗",
+          "reasoning": "患者ST段抬高但医生没有立即启动胸痛流程，属于流程规范未执行"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时请心内科会诊",
+          "implication": "会诊流程延误，可能影响治疗决策",
+          "reasoning": "看到ST段抬高报告后没有及时请会诊，延误了早期干预时机"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该尽早进行再灌注治疗",
+          "implication": "存在治疗决策延误，再灌注治疗本可更早进行",
+          "reasoning": "使用本应该表述，表示实际未做到，存在决策延误"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "其实在家属签署知情同意书时又延误了1小时",
+          "implication": "知情同意沟通过程存在效率问题",
+          "reasoning": "其实引出遗憾型表述，说明签字过程不应延误这么久"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "DIAGNOSTIC",
+          "description": "高危心电图（ST段抬高）未得到及时识别和处理",
+          "evidence": ["没有立即启动胸痛流程", "没有及时请心内科会诊"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "胸痛流程未按规范启动",
+          "evidence": ["没有立即启动胸痛流程"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "COMMUNICATION",
+          "description": "知情同意沟通效率低下，延误治疗",
+          "evidence": ["本应该尽早进行再灌注治疗", "其实在家属签署知情同意书时又延误了1小时"],
+          "risk_level": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_02",
+      "case_type": "手术相关",
+      "explicit_signals": [
+        {
+          "signal_type": "DECISION",
+          "content": "医生A建议立即进行手术探查",
+          "context": "医生A建议立即进行手术探查"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "家属选择保守治疗",
+          "context": "家属考虑患者年龄较大，选择了保守治疗"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "肠穿孔",
+          "context": "患者在保守治疗3天后出现了肠穿孔"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "感染性休克抢救无效死亡",
+          "context": "患者因感染性休克抢救无效死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该更早进行手术评估",
+          "implication": "手术评估时机偏晚，可能延误最佳手术时机",
+          "reasoning": "本应该更早进行手术评估，实际评估较晚"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "其实当时如果手术可能效果更好",
+          "implication": "事后反思认为手术可能更优，提示决策可能存在偏差",
+          "reasoning": "虽然后面提到其实，说明说话者认为当时应该手术"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "虽然没有明确记录",
+          "implication": "存在未记录的关键讨论内容",
+          "reasoning": "没有明确记录的内容暗示可能存在需要反思但未正式记录的信息"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "TREATMENT",
+          "description": "老年患者手术决策延误，可能错过最佳手术时机",
+          "evidence": ["本应该更早进行手术评估", "其实当时如果手术可能效果更好"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "COMMUNICATION",
+          "description": "家属沟通时未充分说明保守治疗的风险",
+          "evidence": ["家属选择保守治疗"],
+          "risk_level": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_03",
+      "case_type": "用药相关",
+      "explicit_signals": [
+        {
+          "signal_type": "DIAGNOSTIC",
+          "content": "CT显示肺部感染",
+          "context": "CT显示肺部感染"
+        },
+        {
+          "signal_type": "DECISION",
+          "content": "抗感染方案",
+          "context": "没有及时升级抗感染方案"
+        },
+        {
+          "signal_type": "DIAGNOSTIC",
+          "content": "MRSA（耐甲氧西林金黄色葡萄球菌）",
+          "context": "检验结果显示耐甲氧西林金黄色葡萄球菌（MRSA）"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "重症肺炎合并脓毒症休克死亡",
+          "context": "患者因重症肺炎合并脓毒症休克死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时升级抗感染方案",
+          "implication": "抗感染治疗决策延误，可能加重感染",
+          "reasoning": "发现感染后没有及时升级抗感染方案，属于治疗延误"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该一开始就使用更广谱的抗生素",
+          "implication": "抗生素选择可能不够积极",
+          "reasoning": "本应该一开始就使用更广谱的抗生素，实际未做到"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "本应尽早进行痰培养，但实际上一周后才送检",
+          "implication": "病原学检查延误，影响精准抗感染",
+          "reasoning": "一周后才送检，说明本应尽早送检"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "TREATMENT",
+          "description": "重症感染抗生素升级不及时，可能错过最佳抗感染时机",
+          "evidence": ["没有及时升级抗感染方案", "本应该一开始就使用更广谱的抗生素"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "DIAGNOSTIC",
+          "description": "病原学检查延误，影响精准抗感染方案选择",
+          "evidence": ["本应尽早进行痰培养，但实际上一周后才送检"],
+          "risk_level": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_04",
+      "case_type": "护理相关",
+      "explicit_signals": [
+        {
+          "signal_type": "DIAGNOSTIC",
+          "content": "压疮风险评估",
+          "context": "没有对压疮风险进行动态评估"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "翻身护理",
+          "context": "本应该每2小时翻身"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "严重压疮合并感染",
+          "context": "最后患者因严重压疮合并感染死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有对压疮风险进行动态评估",
+          "implication": "护理风险评估流于形式",
+          "reasoning": "应该动态评估但实际没有做到"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时通知医生",
+          "implication": "护理异常情况汇报不及时",
+          "reasoning": "家属反映异常但护士没有及时通知医生"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该每2小时翻身",
+          "implication": "翻身护理执行不到位",
+          "reasoning": "本应该每2小时翻身，实际记录显示有4小时没有翻身"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "护理记录显示有4小时没有翻身记录",
+          "implication": "护理执行记录不完整或执行不到位",
+          "reasoning": "应该有连续的翻身记录但实际中断了4小时"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "PROCESS",
+          "description": "护理评估流于形式，压疮风险动态评估缺失",
+          "evidence": ["没有对压疮风险进行动态评估"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "COMMUNICATION",
+          "description": "家属反馈异常情况未得到及时处理",
+          "evidence": ["没有及时通知医生"],
+          "risk_level": "MEDIUM"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "基础护理执行不到位，翻身间隔超标",
+          "evidence": ["本应该每2小时翻身", "护理记录显示有4小时没有翻身记录"],
+          "risk_level": "HIGH"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_05",
+      "case_type": "并发症相关",
+      "explicit_signals": [
+        {
+          "signal_type": "COMPLICATION",
+          "content": "腹胀",
+          "context": "术后患者出现腹胀"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "引流液颜色异常",
+          "context": "引流液颜色异常"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "吻合口漏",
+          "context": "开腹探查发现吻合口漏"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "弥漫性腹膜炎合并多器官功能障碍死亡",
+          "context": "患者因弥漫性腹膜炎合并多器官功能障碍死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有足够重视",
+          "implication": "异常情况未得到足够关注",
+          "reasoning": "患者出现腹胀但医生没有足够重视"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时进行腹部检查",
+          "implication": "辅助检查决策延误",
+          "reasoning": "出现腹部症状但没有及时进行相关检查"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该警惕术后吻合口漏",
+          "implication": "对术后并发症警惕性不足",
+          "reasoning": "本应该高度警惕但实际未能识别早期征象"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "医生却没有及时查看",
+          "implication": "异常检查结果未及时处理",
+          "reasoning": "护士记录了引流液异常但医生没有及时查看"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "TREATMENT",
+          "description": "术后并发症识别和处理延误",
+          "evidence": ["没有足够重视", "没有及时进行腹部检查", "医生却没有及时查看"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "异常情况汇报-处理流程不畅",
+          "evidence": ["引流液颜色异常", "医生却没有及时查看"],
+          "risk_level": "HIGH"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_06",
+      "case_type": "沟通相关",
+      "explicit_signals": [
+        {
+          "signal_type": "DIAGNOSTIC",
+          "content": "大面积脑出血",
+          "context": "CT显示大面积脑出血"
+        },
+        {
+          "signal_type": "TIME_POINT",
+          "content": "签字时已经过去了3小时",
+          "context": "签字时已经过去了3小时"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "脑疝形成抢救无效死亡",
+          "context": "患者最终因脑疝形成抢救无效死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有明确告知手术的紧迫性和风险",
+          "implication": "病情告知不充分，家属未能理解紧迫性",
+          "reasoning": "沟通时没有明确告知病情的紧迫性和风险"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该分秒必争",
+          "implication": "决策效率低下，时间延误明显",
+          "reasoning": "脑疝前期应分秒必争，但实际沟通过程耗费3小时"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "实际上的沟通效率低下导致错过了最佳手术时机",
+          "implication": "沟通流程存在问题，影响治疗决策",
+          "reasoning": "事后反思沟通效率影响手术时机"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "COMMUNICATION",
+          "description": "危重病情沟通不充分，家属未能理解手术紧迫性",
+          "evidence": ["没有明确告知手术的紧迫性和风险"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "决策效率低下，知情同意流程耗时过长",
+          "evidence": ["本应该分秒必争", "实际上的沟通效率低下导致错过了最佳手术时机"],
+          "risk_level": "HIGH"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_07",
+      "case_type": "抢救相关",
+      "explicit_signals": [
+        {
+          "signal_type": "COMPLICATION",
+          "content": "心脏骤停",
+          "context": "患者入院后突发心脏骤停"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "心肺复苏",
+          "context": "没有及时进行有效的心肺复苏"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "气管插管",
+          "context": "本应该在4分钟内完成气管插管"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "缺血缺氧性脑病",
+          "context": "患者已经出现了严重的缺血缺氧性脑病"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "多器官功能衰竭死亡",
+          "context": "患者最终因多器官功能衰竭死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时进行有效的心肺复苏",
+          "implication": "初始复苏质量不达标",
+          "reasoning": "抢救时没有及时进行有效的心肺复苏"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该在4分钟内完成气管插管",
+          "implication": "气道建立严重延误",
+          "reasoning": "实际插管时间超过了10分钟，远超4分钟标准"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "其实没能保证高质量的胸外按压",
+          "implication": "心肺复苏质量存在问题",
+          "reasoning": "虽然全力抢救但复苏质量可能不达标"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "PROCESS",
+          "description": "心肺复苏启动和执行质量不达标",
+          "evidence": ["没有及时进行有效的心肺复苏"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "气道建立严重延误（超过10分钟）",
+          "evidence": ["本应该在4分钟内完成气管插管", "实际插管时间超过了10分钟"],
+          "risk_level": "HIGH"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_08",
+      "case_type": "诊断相关",
+      "explicit_signals": [
+        {
+          "signal_type": "COMPLICATION",
+          "content": "肠梗阻",
+          "context": "患者出现了肠梗阻表现"
+        },
+        {
+          "signal_type": "DIAGNOSTIC",
+          "content": "结肠癌晚期伴腹腔转移",
+          "context": "急诊手术探查发现已经是结肠癌晚期伴腹腔转移"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "姑息手术",
+          "context": "虽然进行了姑息手术"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "肿瘤晚期合并感染性休克死亡",
+          "context": "患者因肿瘤晚期合并感染性休克死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有进行详细检查",
+          "implication": "诊断检查不充分",
+          "reasoning": "反复腹泻但只按肠炎处理，没有进行详细检查"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没有任何影像学复查",
+          "implication": "住院期间监测不充分",
+          "reasoning": "住院2周期间没有任何影像学复查"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该进行肠镜检查",
+          "implication": "遗漏了关键诊断检查",
+          "reasoning": "慢性腹泻本应该进行肠镜检查排除其他疾病"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "DIAGNOSTIC",
+          "description": "慢性腹泻病因诊断不充分，漏诊肠道肿瘤",
+          "evidence": ["没有进行详细检查", "没有任何影像学复查", "本应该进行肠镜检查"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "住院患者病情监测不充分",
+          "evidence": ["没有任何影像学复查"],
+          "risk_level": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_09",
+      "case_type": "用药相关",
+      "explicit_signals": [
+        {
+          "signal_type": "COMPLICATION",
+          "content": "空腹血糖高达20mmol/L",
+          "context": "入院时空腹血糖高达20mmol/L"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "普通胰岛素方案",
+          "context": "只用了普通胰岛素方案"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "下肢动脉闭塞",
+          "context": "下肢动脉闭塞"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "严重感染合并多器官功能障碍死亡",
+          "context": "患者因严重感染合并多器官功能障碍死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "只用了普通胰岛素方案",
+          "implication": "血糖控制方案不够积极",
+          "reasoning": "重症感染高血糖只用了普通方案，未使用强化治疗"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没有进行血运重建",
+          "implication": "下肢缺血未得到有效治疗",
+          "reasoning": "虽然评估了但没有进行血运重建"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该使用胰岛素泵强化治疗",
+          "implication": "胰岛素方案本可更积极",
+          "reasoning": "本应该使用胰岛素泵强化治疗但实际未用"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "其实本应该更积极地控制血糖和改善下肢血供",
+          "implication": "整体治疗策略偏保守",
+          "reasoning": "事后反思应该更积极控制血糖和改善血供"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "TREATMENT",
+          "description": "糖尿病足患者血糖控制不充分",
+          "evidence": ["只用了普通胰岛素方案", "本应该使用胰岛素泵强化治疗"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "TREATMENT",
+          "description": "下肢缺血未积极寻求血运重建",
+          "evidence": ["没有进行血运重建", "其实本应该更积极地控制血糖和改善下肢血供"],
+          "risk_level": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "case_id": "sample_case_10",
+      "case_type": "流程相关",
+      "explicit_signals": [
+        {
+          "signal_type": "COMPLICATION",
+          "content": "消化道大出血",
+          "context": "患者入院后突发消化道大出血"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "降低门静脉压力药物",
+          "context": "没有及时使用降低门静脉压力的药物"
+        },
+        {
+          "signal_type": "TREATMENT",
+          "content": "胃镜下止血",
+          "context": "本应该立即进行胃镜下止血"
+        },
+        {
+          "signal_type": "COMPLICATION",
+          "content": "转运过程中再次大出血",
+          "context": "患者在转运过程中再次大出血"
+        },
+        {
+          "signal_type": "OUTCOME",
+          "content": "多器官功能衰竭死亡",
+          "context": "患者因多器官功能衰竭死亡"
+        }
+      ],
+      "silent_signals": [
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时请消化科会诊",
+          "implication": "会诊流程启动延误",
+          "reasoning": "大出血但没有及时请消化科会诊"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没有及时使用降低门静脉压力的药物",
+          "implication": "药物治疗决策延误",
+          "reasoning": "应该尽早使用的药物没有及时使用"
+        },
+        {
+          "signal_type": "TONE_TRANSITION",
+          "transition_type": "REGRET",
+          "content": "本应该立即进行胃镜下止血",
+          "implication": "内镜止血决策延误",
+          "reasoning": "本应该立即进行但实际会诊时已过去6小时"
+        },
+        {
+          "signal_type": "NEGATION",
+          "content": "没能早期识别吻合口漏的征象",
+          "implication": "出血风险评估不足",
+          "reasoning": "转运风险评估不足导致再出血"
+        }
+      ],
+      "implicit_risks": [
+        {
+          "risk_type": "PROCESS",
+          "description": "上消化道大出血处置流程不完善，多个环节延误",
+          "evidence": ["没有及时请消化科会诊", "没有及时使用降低门静脉压力的药物", "本应该立即进行胃镜下止血"],
+          "risk_level": "HIGH"
+        },
+        {
+          "risk_type": "PROCESS",
+          "description": "危重患者转运风险评估不足",
+          "evidence": ["没能早期识别吻合口漏的征象", "患者在转运过程中再次大出血"],
+          "risk_level": "HIGH"
+        }
+      ]
+    }
+  ]
+}
